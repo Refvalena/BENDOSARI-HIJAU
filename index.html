@@ -1,0 +1,2151 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Website SD Negeri Bendosari untuk mengenalkan, mengembangkan, dan mendokumentasikan budaya peduli lingkungan menuju sekolah berbudaya lingkungan.">
+  <meta name="theme-color" content="#174b3b">
+  <title>SD Negeri Bendosari | Bendosari Hijau</title>
+  <style>
+    /* =========================================================
+       BENDOSARI HIJAU
+       Single-file starter: HTML5 + CSS3 + Vanilla JavaScript.
+       Konten sekolah disusun dalam satu halaman HTML yang ringan dan mudah dikembangkan.
+       ========================================================= */
+    :root {
+      --forest: #174b3b;
+      --deep: #0d3028;
+      --leaf: #2f7754;
+      --soft-leaf: #b9d8bd;
+      --mint: #e2f0df;
+      --cream: #fbf7ed;
+      --paper: #fffdf8;
+      --sun: #e4b84f;
+      --ink: #17332a;
+      --muted: #62756d;
+      --line: rgba(23, 75, 59, .14);
+      --shadow: 0 24px 60px rgba(22, 57, 44, .12);
+      --shadow-small: 0 10px 30px rgba(22, 57, 44, .10);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --content: 1160px;
+      --ease: cubic-bezier(.22, .8, .25, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--cream);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(185, 216, 189, .32), transparent 26rem),
+        var(--cream);
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.is-loading { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--sun);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 1000;
+      top: 12px;
+      left: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: var(--paper);
+      background: var(--deep);
+      transform: translateY(-150%);
+      transition: transform .2s ease;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .page-progress {
+      position: fixed;
+      z-index: 100;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 4px;
+      background: var(--sun);
+      box-shadow: 0 0 16px rgba(228, 184, 79, .65);
+      transition: width .1s linear;
+    }
+
+    .loader {
+      position: fixed;
+      z-index: 200;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: var(--deep);
+      color: var(--paper);
+      transition: opacity .55s ease, visibility .55s ease;
+    }
+
+    .loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-inner {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .loader-mark {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border: 2px solid rgba(255, 253, 248, .3);
+      border-radius: 50%;
+    }
+
+    .loader-mark::before,
+    .loader-mark::after {
+      position: absolute;
+      content: "";
+      width: 25px;
+      height: 42px;
+      border-radius: 100% 0 100% 0;
+      background: var(--soft-leaf);
+      transform: rotate(-35deg);
+      animation: grow-leaf 1.2s var(--ease) infinite alternate;
+    }
+
+    .loader-mark::before { top: 10px; left: 13px; }
+    .loader-mark::after {
+      right: 12px;
+      bottom: 9px;
+      background: var(--sun);
+      transform: rotate(145deg);
+      animation-delay: .2s;
+    }
+
+    .loader-title {
+      margin: 0;
+      font-size: .82rem;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    .loader small { color: rgba(255, 253, 248, .66); }
+
+    @keyframes grow-leaf {
+      from { transform: rotate(-35deg) scale(.65); opacity: .4; }
+      to { transform: rotate(-35deg) scale(1); opacity: 1; }
+    }
+
+    .site-header {
+      position: fixed;
+      z-index: 90;
+      top: 4px;
+      right: 0;
+      left: 0;
+      padding: 20px 24px;
+      transition: padding .35s ease, background .35s ease, box-shadow .35s ease;
+    }
+
+    .site-header.is-scrolled {
+      padding: 10px 24px;
+      background: rgba(251, 247, 237, .86);
+      box-shadow: 0 8px 25px rgba(23, 75, 59, .08);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(100%, var(--content));
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--paper);
+      font-weight: 800;
+      letter-spacing: .04em;
+      transition: color .3s ease;
+    }
+
+    .is-scrolled .brand { color: var(--forest); }
+
+    .brand-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 253, 248, .55);
+      border-radius: 50%;
+      color: var(--paper);
+      background: rgba(255, 253, 248, .12);
+    }
+
+    .is-scrolled .brand-mark {
+      border-color: var(--line);
+      color: var(--forest);
+      background: var(--mint);
+    }
+
+    .brand-mark img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text { display: grid; gap: 1px; line-height: 1.05; }
+    .brand-text strong { font-size: .86rem; }
+    .brand-text span { font-size: .69rem; font-weight: 500; opacity: .78; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: rgba(255, 253, 248, .88);
+      font-size: .78rem;
+      transition: color .25s ease, background .25s ease;
+    }
+
+    .is-scrolled .nav-links a { color: var(--forest); }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--deep);
+      background: rgba(255, 253, 248, .72);
+    }
+
+    .is-scrolled .nav-links a:hover,
+    .is-scrolled .nav-links a[aria-current="page"] {
+      color: var(--paper);
+      background: var(--forest);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 43px;
+      height: 43px;
+      padding: 0;
+      border: 1px solid rgba(255, 253, 248, .5);
+      border-radius: 50%;
+      color: var(--paper);
+      background: rgba(255, 253, 248, .1);
+      cursor: pointer;
+    }
+
+    .is-scrolled .menu-toggle {
+      border-color: var(--line);
+      color: var(--forest);
+      background: var(--mint);
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 17px;
+      height: 2px;
+      margin: auto;
+      border-radius: 3px;
+      background: currentColor;
+      transition: transform .25s ease;
+    }
+
+    .menu-toggle span { position: relative; }
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      position: absolute;
+      content: "";
+      left: 0;
+    }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      align-items: center;
+      min-height: min(900px, 100svh);
+      padding: 150px 24px 100px;
+      overflow: hidden;
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 76% 18%, rgba(228, 184, 79, .25), transparent 10rem),
+        linear-gradient(135deg, #0e352b 0%, #1b5945 55%, #3d8060 100%);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      opacity: .24;
+      background-image:
+        linear-gradient(120deg, transparent 0 48%, rgba(255, 253, 248, .08) 48% 49%, transparent 49%),
+        radial-gradient(ellipse at 25% 0%, rgba(255,255,255,.22), transparent 42%);
+    }
+
+    .hero-ground {
+      position: absolute;
+      z-index: -1;
+      right: -10%;
+      bottom: -28%;
+      left: -10%;
+      height: 45%;
+      border-radius: 50% 50% 0 0;
+      background: #0b2b24;
+      transform: rotate(-2deg);
+    }
+
+    .sun {
+      position: absolute;
+      z-index: -1;
+      top: 18%;
+      right: 14%;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: var(--sun);
+      box-shadow: 0 0 0 18px rgba(228, 184, 79, .08), 0 0 60px rgba(228, 184, 79, .34);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .cloud {
+      position: absolute;
+      z-index: -1;
+      width: 170px;
+      height: 35px;
+      border-radius: 999px;
+      opacity: .35;
+      background: rgba(255, 253, 248, .8);
+      filter: blur(1px);
+      animation: cloud-drift 25s linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      position: absolute;
+      content: "";
+      bottom: 4px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .cloud::before { left: 24px; width: 58px; height: 58px; }
+    .cloud::after { right: 28px; width: 46px; height: 46px; }
+    .cloud-one { top: 24%; left: 9%; }
+    .cloud-two { top: 39%; right: -30px; opacity: .22; animation-delay: -11s; transform: scale(.7); }
+
+    @keyframes cloud-drift {
+      0% { translate: -12px 0; }
+      50% { translate: 30px 5px; }
+      100% { translate: -12px 0; }
+    }
+
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -12px; }
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+      align-items: center;
+      gap: 50px;
+      width: min(100%, var(--content));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: var(--sun);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 31px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.6rem, 8vw, 7.4rem);
+      font-weight: 400;
+      letter-spacing: -.06em;
+      line-height: .9;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+      color: rgba(255, 253, 248, .79);
+      font-size: clamp(1rem, 1.6vw, 1.18rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 47px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .25s var(--ease), box-shadow .25s ease, background .25s ease, color .25s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 13px 25px rgba(13, 48, 40, .18);
+    }
+
+    .button-primary { color: var(--deep); background: var(--sun); }
+    .button-primary:hover { background: #f0c967; }
+    .button-ghost {
+      border-color: rgba(255, 253, 248, .34);
+      color: var(--paper);
+      background: rgba(255, 253, 248, .08);
+    }
+    .button-ghost:hover { background: rgba(255, 253, 248, .18); }
+    .button-dark { color: var(--paper); background: var(--forest); }
+    .button-light { color: var(--forest); background: var(--paper); }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 25px;
+      color: rgba(255, 253, 248, .61);
+      font-size: .8rem;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sun);
+      box-shadow: 0 0 0 5px rgba(228, 184, 79, .14);
+    }
+
+    .hero-scene {
+      position: relative;
+      min-height: 390px;
+    }
+
+    .scene-blob {
+      position: absolute;
+      inset: 16% 5% 4% 8%;
+      border: 1px solid rgba(255, 253, 248, .18);
+      border-radius: 48% 52% 45% 55%;
+      background: rgba(255, 253, 248, .06);
+      transform: rotate(-6deg);
+    }
+
+    .scene-school {
+      position: absolute;
+      right: 15%;
+      bottom: 22%;
+      left: 10%;
+      height: 154px;
+      border: 2px solid rgba(255, 253, 248, .6);
+      border-bottom: 0;
+      border-radius: 13px 13px 0 0;
+      background: rgba(255, 253, 248, .13);
+    }
+
+    .scene-school::before {
+      position: absolute;
+      top: -65px;
+      left: -10px;
+      width: 0;
+      height: 0;
+      content: "";
+      border-right: 50% solid transparent;
+      border-bottom: 64px solid rgba(255, 253, 248, .65);
+      border-left: 50% solid transparent;
+    }
+
+    .school-window {
+      position: absolute;
+      top: 38px;
+      width: 27px;
+      height: 35px;
+      border: 1px solid rgba(255, 253, 248, .55);
+      background: rgba(228, 184, 79, .42);
+    }
+
+    .window-one { left: 12%; }
+    .window-two { left: 29%; }
+    .window-three { right: 29%; }
+    .window-four { right: 12%; }
+
+    .school-door {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - 18px);
+      width: 36px;
+      height: 72px;
+      border: 1px solid rgba(255, 253, 248, .55);
+      border-bottom: 0;
+      background: rgba(13, 48, 40, .42);
+    }
+
+    .scene-tree {
+      position: absolute;
+      right: 5%;
+      bottom: 18%;
+      width: 80px;
+      height: 210px;
+    }
+
+    .scene-tree::before {
+      position: absolute;
+      bottom: 0;
+      left: 38px;
+      width: 14px;
+      height: 120px;
+      content: "";
+      border-radius: 50% 50% 0 0;
+      background: #9f7040;
+    }
+
+    .scene-tree::after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 80px;
+      height: 112px;
+      content: "";
+      border-radius: 52% 48% 50% 48%;
+      background: var(--soft-leaf);
+      box-shadow: -27px 39px 0 -8px #8ebf9a, 33px 45px 0 -11px #72aa83;
+    }
+
+    .student {
+      position: absolute;
+      z-index: 2;
+      bottom: 13%;
+      width: 78px;
+      height: 190px;
+      animation: student-breathe 4s ease-in-out infinite;
+    }
+
+    .student-boy { left: 18%; }
+    .student-girl { left: 39%; animation-delay: -.8s; }
+
+    .student .head {
+      position: absolute;
+      top: 0;
+      left: 20px;
+      width: 42px;
+      height: 49px;
+      border-radius: 45% 45% 48% 48%;
+      background: #c98362;
+    }
+
+    .student .hair {
+      position: absolute;
+      z-index: 1;
+      top: -7px;
+      left: 15px;
+      width: 51px;
+      height: 30px;
+      border-radius: 55% 50% 30% 22%;
+      background: #26231e;
+    }
+
+    .student-girl .hair {
+      top: -4px;
+      left: 10px;
+      width: 58px;
+      height: 73px;
+      border-radius: 50% 50% 43% 43%;
+    }
+
+    .student .face {
+      position: absolute;
+      top: 24px;
+      left: 30px;
+      z-index: 2;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--deep);
+      box-shadow: 17px 0 var(--deep);
+    }
+
+    .student .body {
+      position: absolute;
+      top: 50px;
+      left: 11px;
+      width: 58px;
+      height: 82px;
+      border-radius: 17px 17px 8px 8px;
+      background: #f7f0db;
+      box-shadow: inset 0 30px 0 #c9453b;
+    }
+
+    .student .body::after {
+      position: absolute;
+      top: 31px;
+      left: 26px;
+      width: 7px;
+      height: 7px;
+      content: "";
+      border-radius: 50%;
+      background: #c9453b;
+      box-shadow: 0 15px #c9453b;
+    }
+
+    .student .arm {
+      position: absolute;
+      z-index: -1;
+      top: 60px;
+      width: 16px;
+      height: 70px;
+      border-radius: 999px;
+      background: #c98362;
+      transform-origin: top center;
+    }
+
+    .student .arm-left { left: 2px; transform: rotate(12deg); }
+    .student .arm-right { right: 2px; transform: rotate(-18deg); }
+    .student-girl .arm-right { animation: wave 2.8s ease-in-out infinite; }
+
+    .student .leg {
+      position: absolute;
+      top: 126px;
+      width: 16px;
+      height: 58px;
+      border-radius: 0 0 8px 8px;
+      background: #274d71;
+    }
+
+    .student .leg-left { left: 22px; transform: rotate(3deg); }
+    .student .leg-right { right: 22px; transform: rotate(-3deg); }
+
+    .student .bag {
+      position: absolute;
+      z-index: -2;
+      top: 59px;
+      right: 0;
+      width: 24px;
+      height: 55px;
+      border-radius: 6px;
+      background: var(--sun);
+    }
+
+    .student .shoe {
+      position: absolute;
+      top: 176px;
+      width: 25px;
+      height: 9px;
+      border-radius: 8px 12px 4px 4px;
+      background: var(--deep);
+    }
+
+    .student .shoe-left { left: 14px; }
+    .student .shoe-right { right: 14px; }
+
+    @keyframes student-breathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(-18deg); }
+      45% { transform: rotate(-65deg); }
+    }
+
+    .leaf {
+      position: absolute;
+      z-index: 3;
+      width: 20px;
+      height: 35px;
+      border-radius: 100% 0 100% 0;
+      background: var(--soft-leaf);
+      animation: leaf-fall 7s ease-in-out infinite;
+    }
+
+    .leaf-one { top: 10%; left: 5%; animation-delay: -2s; }
+    .leaf-two { top: 21%; right: 4%; background: var(--sun); animation-delay: -5s; transform: scale(.7); }
+    .leaf-three { top: 56%; left: 2%; animation-delay: -3.5s; transform: scale(.6); }
+
+    @keyframes leaf-fall {
+      0%, 100% { transform: translate(0, -8px) rotate(0); opacity: .2; }
+      50% { transform: translate(28px, 38px) rotate(120deg); opacity: .9; }
+    }
+
+    .section {
+      position: relative;
+      padding: 112px 24px;
+    }
+
+    .section-tint { background: var(--mint); }
+    .section-dark { color: var(--paper); background: var(--forest); }
+    .section-inner { width: min(100%, var(--content)); margin: 0 auto; }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, .72fr) minmax(280px, 1fr);
+      align-items: end;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 5vw, 4.7rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: .98;
+    }
+
+    .section-heading p {
+      max-width: 490px;
+      margin-bottom: 3px;
+      color: var(--muted);
+    }
+
+    .section-dark .section-heading p,
+    .section-dark .muted { color: rgba(255, 253, 248, .67); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger > * { transition-delay: calc(var(--i, 0) * 90ms); }
+
+    .intro-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--line);
+      box-shadow: var(--shadow-small);
+    }
+
+    .intro-card {
+      min-height: 210px;
+      padding: 30px;
+      background: var(--paper);
+      transition: transform .3s var(--ease), background .3s ease;
+    }
+
+    .intro-card:hover { background: #f4f6e9; transform: translateY(-7px); }
+
+    .card-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 35px;
+      border-radius: 50%;
+      color: var(--forest);
+      background: var(--soft-leaf);
+      font-size: 1.5rem;
+    }
+
+    .intro-card:nth-child(2) .card-icon { color: #735914; background: #f0d687; }
+    .intro-card:nth-child(3) .card-icon { color: var(--paper); background: var(--leaf); }
+    .intro-card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .intro-card p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 340px;
+      padding: 25px;
+      border: 1px dashed rgba(23, 75, 59, .32);
+      border-radius: var(--radius-lg);
+      color: var(--leaf);
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(185, 216, 189, .4), transparent),
+        var(--paper);
+    }
+
+    .placeholder strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--forest);
+      font-size: 1.05rem;
+    }
+
+    .placeholder small { display: block; color: var(--muted); }
+
+    .placeholder-mark {
+      display: grid;
+      place-items: center;
+      width: 75px;
+      height: 75px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      color: var(--forest);
+      background: var(--mint);
+      font-size: 2rem;
+    }
+
+    .school-photo {
+      position: relative;
+      min-height: 340px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      box-shadow: var(--shadow-small);
+    }
+
+    .school-photo::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 38%;
+      content: "";
+      background: linear-gradient(transparent, rgba(13, 48, 40, .68));
+      pointer-events: none;
+    }
+
+    .school-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .school-photo figcaption {
+      position: absolute;
+      z-index: 1;
+      right: 22px;
+      bottom: 18px;
+      left: 22px;
+      color: var(--paper);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-shadow: 0 1px 8px rgba(13, 48, 40, .45);
+    }
+
+    .profile-copy h2 {
+      margin-bottom: 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.3rem, 4vw, 4rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: 1;
+    }
+
+    .profile-copy > p { color: var(--muted); }
+
+    .accordion-wide {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .fact {
+      padding: 17px;
+      border-left: 3px solid var(--sun);
+      background: rgba(255, 253, 248, .62);
+    }
+
+    .fact strong { display: block; font-size: 1.28rem; }
+    .fact span { color: var(--muted); font-size: .75rem; }
+
+    .info-panel {
+      padding: 30px;
+      border: 1px solid rgba(255, 253, 248, .13);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 253, 248, .07);
+    }
+
+    .info-panel h3 { margin-bottom: 15px; color: var(--sun); }
+    .info-panel p { margin-bottom: 0; color: rgba(255, 253, 248, .78); }
+
+    .accordion {
+      display: grid;
+      gap: 10px;
+    }
+
+    .accordion-item {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+    }
+
+    .accordion-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 19px 21px;
+      border: 0;
+      color: var(--ink);
+      text-align: left;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .accordion-trigger::after {
+      content: "+";
+      color: var(--leaf);
+      font-size: 1.35rem;
+      transition: transform .25s ease;
+    }
+
+    .accordion-item.is-open .accordion-trigger::after { transform: rotate(45deg); }
+
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .3s ease;
+    }
+
+    .accordion-content > div { overflow: hidden; }
+    .accordion-item.is-open .accordion-content { grid-template-rows: 1fr; }
+    .accordion-content p { margin: 0; padding: 0 21px 19px; color: var(--muted); }
+
+    .journey {
+      position: relative;
+      display: grid;
+      gap: 10px;
+      max-width: 890px;
+      margin: 0 auto;
+      padding: 4px 0;
+    }
+
+    .journey::before {
+      position: absolute;
+      top: 30px;
+      bottom: 30px;
+      left: 50%;
+      width: 2px;
+      content: "";
+      background: linear-gradient(rgba(228, 184, 79, .12), rgba(228, 184, 79, .52), rgba(228, 184, 79, .12));
+      transform: translateX(-50%);
+    }
+
+    .journey-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+      align-items: center;
+      min-height: 164px;
+      column-gap: 16px;
+    }
+
+    .journey-step:nth-child(odd) .journey-content { grid-column: 1; grid-row: 1; }
+    .journey-step:nth-child(even) .journey-content { grid-column: 3; grid-row: 1; }
+
+    .journey-content {
+      position: relative;
+      padding: 22px 25px;
+      border: 1px solid rgba(255, 253, 248, .13);
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 248, .07);
+      box-shadow: 0 14px 30px rgba(4, 27, 21, .12);
+      transition: border-color .25s ease, background .25s ease, transform .25s var(--ease);
+    }
+
+    .journey-content:hover {
+      border-color: rgba(228, 184, 79, .42);
+      background: rgba(255, 253, 248, .11);
+      transform: translateY(-3px);
+    }
+
+    .journey-step:nth-child(odd) .journey-content::after,
+    .journey-step:nth-child(even) .journey-content::after {
+      position: absolute;
+      top: 50%;
+      width: 17px;
+      height: 1px;
+      content: "";
+      background: rgba(228, 184, 79, .42);
+    }
+
+    .journey-step:nth-child(odd) .journey-content::after { right: -17px; }
+    .journey-step:nth-child(even) .journey-content::after { left: -17px; }
+
+    .journey-step:nth-child(odd) .journey-date {
+      grid-column: 3;
+      grid-row: 1;
+      text-align: left;
+    }
+
+    .journey-step:nth-child(even) .journey-date {
+      grid-column: 1;
+      grid-row: 1;
+      text-align: right;
+    }
+
+    .journey-content h3 { margin-bottom: 4px; font-size: 1rem; }
+    .journey-content p { margin: 0; color: rgba(255, 253, 248, .65); font-size: .88rem; }
+    .journey-date {
+      padding: 14px 22px;
+      color: var(--sun);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .journey-dot {
+      z-index: 1;
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+      width: 18px;
+      height: 18px;
+      border: 4px solid var(--forest);
+      border-radius: 50%;
+      background: var(--sun);
+      box-shadow: 0 0 0 7px rgba(228, 184, 79, .16), 0 4px 12px rgba(4, 27, 21, .24);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      margin-top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--forest);
+      background: var(--soft-leaf);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .status-planned { color: #6d5410; background: #f1d98c; }
+    .action-grid,
+    .target-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .action-card,
+    .target-card {
+      position: relative;
+      display: block;
+      min-height: 220px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--paper);
+      transition: transform .3s var(--ease), box-shadow .3s ease;
+    }
+
+    .action-card:hover,
+    .target-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-small);
+    }
+
+    .action-card > summary,
+    .target-card > summary {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) 30px;
+      align-items: start;
+      gap: 15px;
+      min-height: 220px;
+      padding: 26px;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .action-card > summary::-webkit-details-marker,
+    .target-card > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .action-card > summary:focus-visible,
+    .target-card > summary:focus-visible {
+      outline: 3px solid var(--sun);
+      outline-offset: -3px;
+    }
+
+    .action-card[open] > summary,
+    .target-card[open] > summary {
+      min-height: 0;
+      padding-bottom: 16px;
+    }
+
+    .action-card::after,
+    .target-card::after {
+      position: absolute;
+      right: -25px;
+      bottom: -35px;
+      width: 110px;
+      height: 110px;
+      content: "";
+      border-radius: 50%;
+      background: var(--mint);
+      pointer-events: none;
+    }
+
+    .card-summary-copy {
+      display: grid;
+      align-content: start;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .action-card h3,
+    .target-card h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.25;
+    }
+
+    .card-hint {
+      color: var(--leaf);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .card-toggle {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--forest);
+      background: var(--mint);
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: transform .25s ease, color .25s ease, background .25s ease;
+    }
+
+    .action-card[open] .card-toggle,
+    .target-card[open] .card-toggle {
+      color: var(--paper);
+      background: var(--forest);
+      transform: rotate(45deg);
+    }
+
+    .action-card .mini-label,
+    .target-card .mini-label {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin: 0;
+      border-radius: 50%;
+      color: var(--leaf);
+      background: var(--mint);
+      font-size: 1.55rem;
+    }
+
+    .target-card .mini-label { color: var(--forest); background: var(--soft-leaf); }
+
+    .card-details {
+      position: relative;
+      z-index: 1;
+      padding: 0 26px 26px 87px;
+    }
+
+    .card-details p {
+      max-width: 340px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .87rem;
+      line-height: 1.65;
+    }
+
+    .card-details .status { margin-top: 18px; }
+
+    .empty-state {
+      display: grid;
+      justify-items: center;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 68px 28px;
+      border: 1px dashed rgba(255, 253, 248, .3);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      background: rgba(255, 253, 248, .06);
+    }
+
+    .empty-state .placeholder-mark { color: var(--sun); background: rgba(228, 184, 79, .14); }
+    .empty-state h3 { margin-bottom: 9px; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 400; }
+    .empty-state p { max-width: 450px; margin-bottom: 18px; color: rgba(255, 253, 248, .68); }
+
+    .challenge-wrap {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .challenge-intro h2 {
+      margin-bottom: 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 5vw, 4.8rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: .95;
+    }
+
+    .challenge-intro p { color: rgba(255, 253, 248, .7); }
+
+    .challenge-card {
+      position: relative;
+      padding: 42px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 253, 248, .2);
+      border-radius: var(--radius-lg);
+      background: #225e49;
+      box-shadow: 0 24px 65px rgba(4, 27, 21, .23);
+    }
+
+    .challenge-card::before {
+      position: absolute;
+      top: -65px;
+      right: -30px;
+      width: 180px;
+      height: 180px;
+      content: "";
+      border-radius: 50%;
+      background: rgba(228, 184, 79, .16);
+    }
+
+    .challenge-label {
+      position: relative;
+      margin-bottom: 19px;
+      color: var(--sun);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    .challenge-text {
+      position: relative;
+      min-height: 94px;
+      margin-bottom: 25px;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1.1;
+    }
+
+    .challenge-response {
+      min-height: 35px;
+      margin: 17px 0 0;
+      color: var(--sun);
+      font-weight: 800;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 14px;
+      pointer-events: none;
+      animation: confetti-pop 900ms ease-out forwards;
+    }
+
+    @keyframes confetti-pop {
+      from { opacity: 1; transform: translate(0, 0) rotate(0); }
+      to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(470deg); }
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .contact-card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--paper);
+    }
+
+    .contact-card h3 { margin-bottom: 22px; font-family: Georgia, "Times New Roman", serif; font-size: 1.65rem; font-weight: 400; }
+    .contact-list { display: grid; gap: 16px; margin: 0; }
+    .contact-list div { display: grid; gap: 2px; }
+    .contact-list dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+    .contact-list dd { margin: 0; font-weight: 700; }
+    .location-placeholder {
+      min-height: 100%;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .3s var(--ease), box-shadow .3s ease, background .3s ease;
+    }
+
+    .location-placeholder > div { width: 100%; }
+
+    .location-map {
+      display: block;
+      width: 100%;
+      height: 230px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+    }
+
+    .location-placeholder:hover {
+      background:
+        linear-gradient(135deg, rgba(185, 216, 189, .58), transparent),
+        var(--paper);
+      box-shadow: var(--shadow-small);
+      transform: translateY(-4px);
+    }
+
+    .site-footer {
+      padding: 38px 24px 30px;
+      color: rgba(255, 253, 248, .7);
+      background: var(--deep);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      width: min(100%, var(--content));
+      margin: 0 auto;
+    }
+
+    .footer-brand { color: var(--paper); }
+    .footer-brand strong { display: block; margin-bottom: 4px; }
+    .footer-brand p { margin: 0; font-size: .85rem; }
+    .footer-meta { text-align: right; font-size: .75rem; }
+    .footer-meta p { margin: 0 0 5px; }
+    .footer-credit {
+      margin-top: 9px !important;
+      color: rgba(255, 253, 248, .42);
+      font-size: .68rem;
+      letter-spacing: .04em;
+    }
+
+    .back-top {
+      position: fixed;
+      z-index: 50;
+      right: 22px;
+      bottom: 22px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--paper);
+      background: var(--forest);
+      box-shadow: var(--shadow-small);
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      transform: translateY(12px);
+      transition: opacity .25s ease, transform .25s ease, background .25s ease;
+    }
+
+    .back-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-top:hover { background: var(--leaf); }
+
+    .cursor-dot,
+    .cursor-ring,
+    .cursor-glow {
+      position: fixed;
+      z-index: 250;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+
+    @media (pointer: fine) and (min-width: 800px) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button { cursor: none; }
+      .cursor-dot,
+      .cursor-ring,
+      .cursor-glow { opacity: 1; }
+      .cursor-dot {
+        width: 7px;
+        height: 7px;
+        margin: -3px 0 0 -3px;
+        border-radius: 50%;
+        background: var(--sun);
+      }
+      .cursor-ring {
+        width: 33px;
+        height: 33px;
+        margin: -16px 0 0 -16px;
+        border: 1px solid rgba(228, 184, 79, .75);
+        border-radius: 50%;
+        transition: width .2s ease, height .2s ease, margin .2s ease, border-color .2s ease;
+      }
+      .cursor-ring.is-hover {
+        width: 48px;
+        height: 48px;
+        margin: -24px 0 0 -24px;
+        border-color: var(--paper);
+      }
+      .cursor-glow {
+        width: 160px;
+        height: 160px;
+        margin: -80px 0 0 -80px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(228, 184, 79, .11), transparent 68%);
+        transform: translate(-999px, -999px);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 0; }
+      .nav-links a { padding-inline: 8px; font-size: .71rem; }
+      .hero-inner,
+      .profile-grid,
+      .challenge-wrap { grid-template-columns: 1fr; }
+      .hero-inner { gap: 10px; }
+      .hero-scene { max-width: 640px; width: 100%; margin: 0 auto; }
+      .challenge-intro { max-width: 620px; }
+      .action-grid, .target-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .site-header { padding: 14px 16px; }
+      .site-header.is-scrolled { padding: 9px 16px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 16px;
+        left: 16px;
+        display: grid;
+        gap: 3px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(251, 247, 237, .97);
+        box-shadow: var(--shadow-small);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity .25s ease, transform .25s ease;
+      }
+      .nav-links.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .nav-links a,
+      .is-scrolled .nav-links a { color: var(--forest); }
+      .nav-links a:hover,
+      .is-scrolled .nav-links a:hover,
+      .nav-links a[aria-current="page"] { color: var(--paper); background: var(--forest); }
+      .hero { min-height: 820px; padding: 135px 20px 70px; }
+      .hero-inner { gap: 0; }
+      .hero-scene { min-height: 320px; transform: scale(.85); transform-origin: center bottom; }
+      h1 { font-size: clamp(3.45rem, 16vw, 5.3rem); }
+      .section { padding: 78px 20px; }
+      .section-heading { grid-template-columns: 1fr; gap: 18px; margin-bottom: 30px; }
+      .intro-strip { grid-template-columns: 1fr; }
+      .intro-card { min-height: unset; }
+      .card-icon { margin-bottom: 20px; }
+      .facts { gap: 10px; }
+      .fact { padding: 13px; }
+      .journey::before { left: 14px; }
+      .journey-step,
+      .journey-step:nth-child(even) {
+        grid-template-columns: 28px 1fr;
+        min-height: 0;
+        gap: 14px;
+        padding-bottom: 16px;
+      }
+      .journey-dot,
+      .journey-step:nth-child(even) .journey-dot { grid-column: 1; grid-row: 1; }
+      .journey-content,
+      .journey-step:nth-child(even) .journey-content { grid-column: 2; grid-row: 1; }
+      .journey-date,
+      .journey-step:nth-child(even) .journey-date {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 8px 0 0;
+        text-align: left;
+      }
+      .journey-step:nth-child(odd) .journey-date { grid-column: 2; grid-row: 2; text-align: left; }
+      .journey-content::after { display: none; }
+      .action-grid, .target-grid, .contact-grid { grid-template-columns: 1fr; }
+      .challenge-card { padding: 28px 22px; }
+      .footer-inner { display: grid; align-items: start; }
+      .footer-meta { text-align: left; }
+      .back-top { right: 16px; bottom: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main-content">Lewati ke isi</a>
+  <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" role="status" aria-label="Memuat Bendosari Hijau">
+    <div class="loader-inner">
+      <div class="loader-mark" aria-hidden="true"></div>
+      <p class="loader-title">Bendosari Hijau</p>
+      <small>Menumbuhkan langkah baik...</small>
+    </div>
+  </div>
+
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <a class="brand" href="#beranda" aria-label="Bendosari Hijau, kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="logo_bendosari.jpg_1787037368302.jpeg" alt="">
+        </span>
+        <span class="brand-text">
+          <strong>SD NEGERI BENDOSARI</strong>
+          <span>BENDOSARI HIJAU</span>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+        <span aria-hidden="true"></span>
+      </button>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#profil">Profil</a></li>
+          <li><a href="#adiwiyata">Adiwiyata</a></li>
+          <li><a href="#perjalanan">Perjalanan</a></li>
+          <li><a href="#aksi">Rencana Aksi</a></li>
+          <li><a href="#ruang-aksi">Ruang Aksi</a></li>
+          <li><a href="#eco-challenge">Eco Challenge</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="beranda" aria-labelledby="hero-title">
+      <div class="cloud cloud-one" aria-hidden="true"></div>
+      <div class="cloud cloud-two" aria-hidden="true"></div>
+      <div class="sun" aria-hidden="true"></div>
+      <span class="leaf leaf-one" aria-hidden="true"></span>
+      <span class="leaf leaf-two" aria-hidden="true"></span>
+      <span class="leaf leaf-three" aria-hidden="true"></span>
+      <div class="hero-ground" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-content reveal">
+          <p class="eyebrow">Ruang digital sekolah</p>
+          <h1 id="hero-title">Bendosari<br>Hijau</h1>
+          <p class="hero-copy">Langkah kecil, dampak besar untuk lingkungan. Ruang digital SD Negeri Bendosari untuk mengenal, membangun kebiasaan, dan mengembangkan budaya peduli lingkungan bersama.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#profil">Jelajahi Bendosari</a>
+            <a class="button button-ghost" href="#eco-challenge">Coba Eco Challenge</a>
+          </div>
+          <p class="hero-note"><span class="status-dot" aria-hidden="true"></span> Sedang membangun langkah menuju sekolah berbudaya lingkungan</p>
+        </div>
+
+        <div class="hero-scene reveal" aria-label="Ilustrasi sederhana lingkungan sekolah">
+          <div class="scene-blob" aria-hidden="true"></div>
+          <div class="scene-school" aria-hidden="true">
+            <span class="school-window window-one"></span>
+            <span class="school-window window-two"></span>
+            <span class="school-window window-three"></span>
+            <span class="school-window window-four"></span>
+            <span class="school-door"></span>
+          </div>
+          <div class="scene-tree" aria-hidden="true"></div>
+          <div class="student student-boy" aria-hidden="true">
+            <span class="head"></span><span class="hair"></span><span class="face"></span>
+            <span class="body"></span><span class="arm arm-left"></span><span class="arm arm-right"></span>
+            <span class="leg leg-left"></span><span class="leg leg-right"></span><span class="bag"></span>
+            <span class="shoe shoe-left"></span><span class="shoe shoe-right"></span>
+          </div>
+          <div class="student student-girl" aria-hidden="true">
+            <span class="head"></span><span class="hair"></span><span class="face"></span>
+            <span class="body"></span><span class="arm arm-left"></span><span class="arm arm-right"></span>
+            <span class="leg leg-left"></span><span class="leg leg-right"></span><span class="bag"></span>
+            <span class="shoe shoe-left"></span><span class="shoe shoe-right"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="kenali-title">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Mengenal</p>
+            <h2 id="kenali-title">Mulai dari mengenal.</h2>
+          </div>
+          <p>Perubahan yang baik dimulai dari perhatian. Kenali lingkungan, kebiasaan, dan kepedulian yang ingin kita tumbuhkan bersama di sekolah.</p>
+        </div>
+        <div class="intro-strip stagger">
+          <article class="intro-card reveal" style="--i: 0">
+            <div class="card-icon" aria-hidden="true">◌</div>
+            <h3>Lingkungan</h3>
+            <p>Memahami ruang sekolah sebagai tempat belajar dan tumbuh yang perlu dirawat bersama.</p>
+          </article>
+          <article class="intro-card reveal" style="--i: 1">
+            <div class="card-icon" aria-hidden="true">↻</div>
+            <h3>Kebiasaan</h3>
+            <p>Mengenali tindakan kecil sehari-hari yang dapat menjadi awal perubahan baik.</p>
+          </article>
+          <article class="intro-card reveal" style="--i: 2">
+            <div class="card-icon" aria-hidden="true">♡</div>
+            <h3>Kepedulian</h3>
+            <p>Membangun rasa memiliki agar seluruh warga sekolah terlibat dalam perjalanan ini.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="profil" aria-labelledby="profil-title">
+      <div class="section-inner profile-grid">
+        <figure class="school-photo reveal">
+          <img src="image_1787037660081.png" alt="Foto resmi gerbang SD Negeri Bendosari" width="794" height="703">
+          <figcaption>Foto resmi SD Negeri Bendosari</figcaption>
+        </figure>
+        <div class="profile-copy reveal">
+          <p class="eyebrow">Profil sekolah</p>
+          <h2 id="profil-title">Tempat langkah baik dimulai.</h2>
+          <p>SD Negeri Bendosari adalah sekolah negeri yang berada di Bulusan, Canden, Kecamatan Jetis, Kabupaten Bantul, Daerah Istimewa Yogyakarta. Website ini menjadi ruang untuk mengenal sekolah dan mencatat perjalanan budaya peduli lingkungan secara jujur.</p>
+          <div class="facts" aria-label="Fakta sekolah">
+            <div class="fact"><strong>1974</strong><span>Tahun berdiri</span></div>
+            <div class="fact"><strong>3.350 m²</strong><span>Luas tanah</span></div>
+            <div class="fact"><strong>A</strong><span>Akreditasi</span></div>
+            <div class="fact"><strong>NEGERI</strong><span>Status sekolah</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="adiwiyata" aria-labelledby="adiwiyata-title">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Edukasi lingkungan</p>
+            <h2 id="adiwiyata-title">Mengenal Adiwiyata.</h2>
+          </div>
+          <p>Adiwiyata mengajak seluruh warga sekolah membangun kebiasaan dan lingkungan belajar yang peduli terhadap lingkungan.</p>
+        </div>
+        <div class="accordion accordion-wide reveal">
+            <div class="accordion-item is-open">
+              <button class="accordion-trigger" type="button" aria-expanded="true">Apa itu Adiwiyata?</button>
+              <div class="accordion-content"><div><p>Adiwiyata merupakan gerakan untuk mendorong terciptanya pengetahuan dan kesadaran warga sekolah dalam upaya pelestarian lingkungan hidup.</p></div></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">Apa tujuannya?</button>
+              <div class="accordion-content"><div><p>Tujuannya adalah membangun kebiasaan, tata kelola, dan lingkungan belajar yang mendukung kepedulian terhadap lingkungan.</p></div></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">Apa peran siswa?</button>
+              <div class="accordion-content"><div><p>Siswa dapat memulai dari kebiasaan sederhana seperti menjaga kebersihan, memilah sampah, menghemat air, dan merawat tanaman.</p></div></div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">Apa peran warga sekolah?</button>
+              <div class="accordion-content"><div><p>Guru, tenaga kependidikan, siswa, dan seluruh warga sekolah dapat berkolaborasi dalam merencanakan dan menjalankan kebiasaan baik.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="perjalanan" aria-labelledby="perjalanan-title">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Mengenal → Berkembang</p>
+            <h2 id="perjalanan-title">Perjalanan Bendosari.</h2>
+          </div>
+          <p class="muted">Perjalanan Bendosari tumbuh melalui tahapan yang saling terhubung, dari mengenal lingkungan hingga menguatkan kebiasaan baik.</p>
+        </div>
+        <div class="journey">
+          <article class="journey-step reveal">
+            <div class="journey-content">
+              <h3>SD Negeri Bendosari berdiri.</h3>
+              <p>Awal perjalanan sekolah sebagai ruang belajar bagi masyarakat.</p>
+            </div>
+            <span class="journey-dot" aria-hidden="true"></span>
+            <div class="journey-date">1974</div>
+          </article>
+          <article class="journey-step reveal">
+            <div class="journey-content">
+              <h3>Memulai konsep Bendosari Hijau.</h3>
+              <p>Langkah awal untuk mengenalkan dan membangun budaya peduli lingkungan.</p>
+              <span class="status status-planned">PERJALANAN</span>
+            </div>
+            <span class="journey-dot" aria-hidden="true"></span>
+            <div class="journey-date">2026</div>
+          </article>
+          <article class="journey-step reveal">
+            <div class="journey-content">
+              <h3>Mengenal</h3>
+              <p>Memahami lingkungan dan kebiasaan yang ingin ditumbuhkan.</p>
+              <span class="status status-planned">RENCANA</span>
+            </div>
+            <span class="journey-dot" aria-hidden="true"></span>
+            <div class="journey-date">Tahap 01</div>
+          </article>
+          <article class="journey-step reveal">
+            <div class="journey-content">
+              <h3>Merencanakan</h3>
+              <p>Menentukan langkah aksi yang sesuai dengan kebutuhan sekolah.</p>
+              <span class="status status-planned">RENCANA</span>
+            </div>
+            <span class="journey-dot" aria-hidden="true"></span>
+            <div class="journey-date">Tahap 02</div>
+          </article>
+          <article class="journey-step reveal">
+            <div class="journey-content">
+              <h3>Beraksi, mendokumentasikan, dan mengevaluasi.</h3>
+              <p>Menjalankan kegiatan, menyimpan cerita, lalu belajar dari prosesnya.</p>
+              <span class="status status-planned">PERJALANAN</span>
+            </div>
+            <span class="journey-dot" aria-hidden="true"></span>
+            <div class="journey-date">Tahap 03–05</div>
+          </article>
+          <article class="journey-step reveal">
+            <div class="journey-content">
+              <h3>Berkembang</h3>
+              <p>Menguatkan budaya baik yang tumbuh dari kebiasaan kecil.</p>
+              <span class="status status-planned">PERJALANAN</span>
+            </div>
+            <span class="journey-dot" aria-hidden="true"></span>
+            <div class="journey-date">Tahap 06</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="aksi" aria-labelledby="aksi-title">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Merencanakan</p>
+            <h2 id="aksi-title">Rencana aksi hijau.</h2>
+          </div>
+          <p>Rencana aksi hijau menjadi arah bersama untuk merawat lingkungan sekolah melalui kebiasaan yang sederhana dan bermakna.</p>
+        </div>
+        <div class="action-grid stagger">
+          <details class="action-card reveal" style="--i: 0">
+            <summary><span class="mini-label" aria-hidden="true">◌</span><span class="card-summary-copy"><h3>Penghijauan</h3><span class="card-hint">Lihat rencana</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Menata, menambah, dan merawat tanaman di lingkungan sekolah agar ruang belajar terasa lebih asri, teduh, dan nyaman bagi seluruh warga sekolah.</p><span class="status status-planned">RENCANA</span></div>
+          </details>
+          <details class="action-card reveal" style="--i: 1">
+            <summary><span class="mini-label" aria-hidden="true">↻</span><span class="card-summary-copy"><h3>Pengelolaan Sampah</h3><span class="card-hint">Lihat rencana</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Mengenal pemilahan sampah sesuai jenisnya, mengurangi sampah yang tidak perlu, dan membangun kebiasaan menjaga lingkungan tetap bersih.</p><span class="status status-planned">RENCANA</span></div>
+          </details>
+          <details class="action-card reveal" style="--i: 2">
+            <summary><span class="mini-label" aria-hidden="true">◒</span><span class="card-summary-copy"><h3>Hemat Air</h3><span class="card-hint">Lihat rencana</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Membangun kebiasaan menggunakan air secukupnya, menutup keran setelah digunakan, dan menjaga fasilitas air di sekolah.</p><span class="status status-planned">RENCANA</span></div>
+          </details>
+          <details class="action-card reveal" style="--i: 3">
+            <summary><span class="mini-label" aria-hidden="true">✦</span><span class="card-summary-copy"><h3>Hemat Energi</h3><span class="card-hint">Lihat rencana</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Menggunakan lampu dan peralatan listrik secara sadar dengan mematikannya ketika tidak diperlukan.</p><span class="status status-planned">RENCANA</span></div>
+          </details>
+          <details class="action-card reveal" style="--i: 4">
+            <summary><span class="mini-label" aria-hidden="true">⌁</span><span class="card-summary-copy"><h3>Kebersihan</h3><span class="card-hint">Lihat rencana</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Menjaga ruang kelas, halaman, dan fasilitas sekolah agar tetap rapi, sehat, dan nyaman digunakan untuk belajar bersama.</p><span class="status status-planned">RENCANA</span></div>
+          </details>
+          <details class="action-card reveal" style="--i: 5">
+            <summary><span class="mini-label" aria-hidden="true">▤</span><span class="card-summary-copy"><h3>Edukasi Lingkungan</h3><span class="card-hint">Lihat rencana</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Belajar dan berbagi pengetahuan tentang lingkungan melalui kegiatan yang dekat dengan kehidupan sehari-hari warga sekolah.</p><span class="status status-planned">RENCANA</span></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="target" aria-labelledby="target-title">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Arah perubahan</p>
+            <h2 id="target-title">Apa yang ingin kami bangun?</h2>
+          </div>
+          <p>Target ini menjadi arah bersama untuk menumbuhkan lingkungan sekolah yang lebih hijau, bersih, dan peduli.</p>
+        </div>
+        <div class="target-grid stagger">
+          <details class="target-card reveal" style="--i: 0">
+            <summary><span class="mini-label" aria-hidden="true">◌</span><span class="card-summary-copy"><h3>Lingkungan lebih hijau</h3><span class="card-hint">Lihat arah perubahan</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Menumbuhkan lingkungan sekolah yang lebih asri melalui penataan tanaman, perawatan ruang hijau, dan kepedulian bersama.</p><span class="status status-planned">TARGET</span></div>
+          </details>
+          <details class="target-card reveal" style="--i: 1">
+            <summary><span class="mini-label" aria-hidden="true">↻</span><span class="card-summary-copy"><h3>Memilah sampah</h3><span class="card-hint">Lihat arah perubahan</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Mengenal jenis sampah dan membiasakan pemilahan agar pengelolaannya lebih tertib dan bermanfaat.</p><span class="status status-planned">TARGET</span></div>
+          </details>
+          <details class="target-card reveal" style="--i: 2">
+            <summary><span class="mini-label" aria-hidden="true">◒</span><span class="card-summary-copy"><h3>Hemat air</h3><span class="card-hint">Lihat arah perubahan</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Membentuk kebiasaan menggunakan air dengan bijak dalam kegiatan belajar, kebersihan, dan aktivitas sehari-hari.</p><span class="status status-planned">TARGET</span></div>
+          </details>
+          <details class="target-card reveal" style="--i: 3">
+            <summary><span class="mini-label" aria-hidden="true">✦</span><span class="card-summary-copy"><h3>Hemat energi</h3><span class="card-hint">Lihat arah perubahan</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Menggunakan energi secara bertanggung jawab dengan memanfaatkan listrik hanya saat diperlukan.</p><span class="status status-planned">TARGET</span></div>
+          </details>
+          <details class="target-card reveal" style="--i: 4">
+            <summary><span class="mini-label" aria-hidden="true">⌁</span><span class="card-summary-copy"><h3>Lingkungan lebih bersih</h3><span class="card-hint">Lihat arah perubahan</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Menjadikan kebersihan sebagai kebiasaan bersama yang terlihat dari ruang kelas, halaman, dan fasilitas sekolah.</p><span class="status status-planned">TARGET</span></div>
+          </details>
+          <details class="target-card reveal" style="--i: 5">
+            <summary><span class="mini-label" aria-hidden="true">♡</span><span class="card-summary-copy"><h3>Siswa lebih peduli</h3><span class="card-hint">Lihat arah perubahan</span></span><span class="card-toggle" aria-hidden="true">+</span></summary>
+            <div class="card-details"><p>Mendorong siswa untuk memahami lingkungan dan menerapkan kepedulian melalui tindakan nyata di sekolah maupun di rumah.</p><span class="status status-planned">SEDANG DIPERSIAPKAN</span></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="ruang-aksi" aria-labelledby="ruang-aksi-title">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Mendokumentasikan</p>
+            <h2 id="ruang-aksi-title">Ruang aksi.</h2>
+          </div>
+          <p class="muted">Tempat untuk menyimpan cerita, kegiatan, dan dokumentasi perjalanan Bendosari Hijau.</p>
+        </div>
+        <div class="empty-state reveal">
+          <div class="placeholder-mark" aria-hidden="true">＋</div>
+          <h3>Ruang Aksi Bendosari Hijau</h3>
+          <p>Ruang untuk berbagi kegiatan, cerita, dan dokumentasi kepedulian lingkungan sekolah.</p>
+          <span class="status status-planned">RUANG CERITA SEKOLAH</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="eco-challenge" aria-labelledby="challenge-title">
+      <div class="section-inner challenge-wrap">
+        <div class="challenge-intro reveal">
+          <p class="eyebrow">Beraksi hari ini</p>
+          <h2 id="challenge-title">Eco Challenge.</h2>
+          <p>Berani melakukan satu kebiasaan baik hari ini? Pilih satu tantangan kecil dan jadikan awal dari perubahan yang lebih besar.</p>
+        </div>
+        <div class="challenge-card reveal" id="challengeCard">
+          <div class="challenge-label">Tantangan untukmu</div>
+          <div class="challenge-text" id="challengeText" aria-live="polite">Memuat tantangan...</div>
+          <button class="button button-primary" id="readyButton" type="button">Saya siap</button>
+          <button class="button button-ghost" id="newChallengeButton" type="button">Tantangan lain</button>
+          <p class="challenge-response" id="challengeResponse" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="kontak" aria-labelledby="kontak-title">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Terhubung</p>
+            <h2 id="kontak-title">Mari bertumbuh bersama.</h2>
+          </div>
+          <p>Temukan SD Negeri Bendosari di Bulusan, Canden, Jetis, Bantul, Daerah Istimewa Yogyakarta.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <h3>SD Negeri Bendosari</h3>
+            <dl class="contact-list">
+              <div><dt>Alamat</dt><dd>Bulusan, Canden, Jetis, Bantul, Daerah Istimewa Yogyakarta 55781</dd></div>
+              <div><dt>Telepon</dt><dd>0274 3610393</dd></div>
+              <div><dt>Email</dt><dd>bendosarisd@gmail.com</dd></div>
+            </dl>
+          </div>
+          <a class="placeholder location-placeholder reveal" href="https://www.google.com/maps/search/?api=1&amp;query=3974%2B7J%20Canden%2C%20Kabupaten%20Bantul%2C%20Daerah%20Istimewa%20Yogyakarta" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi sekolah di Google Maps">
+            <img class="location-map" src="image_1787037940550.png" alt="Peta lokasi SD Negeri Bendosari" width="915" height="589">
+            <div>
+              <div class="placeholder-mark" aria-hidden="true">⌖</div>
+              <strong>LOKASI SEKOLAH</strong>
+              <small>3974+7J Canden, Kabupaten Bantul, Daerah Istimewa Yogyakarta.</small>
+              <span class="button button-dark">Buka di Google Maps ↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>SD NEGERI BENDOSARI</strong>
+        <p>Bersama membangun kebiasaan baik untuk lingkungan.</p>
+      </div>
+      <div class="footer-meta">
+        <p>Bulusan, Canden, Jetis, Bantul, DIY</p>
+        <p>© <span id="currentYear"></span> Bendosari Hijau</p>
+        <p class="footer-credit">Designed &amp; developed by refvalena</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas">↑</button>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const body = document.body;
+      const header = document.getElementById("siteHeader");
+      const progress = document.getElementById("pageProgress");
+      const backTop = document.getElementById("backTop");
+      const navLinks = document.getElementById("navLinks");
+      const menuToggle = document.getElementById("menuToggle");
+      const loader = document.getElementById("loader");
+      const currentYear = document.getElementById("currentYear");
+
+      const closeMenu = () => {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Buka menu navigasi");
+      };
+
+      const updateScrollUI = () => {
+        const scrollTop = window.scrollY;
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = scrollable > 0 ? (scrollTop / scrollable) * 100 : 0;
+        progress.style.width = percent + "%";
+        header.classList.toggle("is-scrolled", scrollTop > 30);
+        backTop.classList.toggle("is-visible", scrollTop > 600);
+      };
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+      backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      window.addEventListener("resize", updateScrollUI);
+      updateScrollUI();
+
+      const isEmbeddedPreview = window.self !== window.top;
+      window.setTimeout(() => {
+        loader.classList.add("is-hidden");
+        body.classList.remove("is-loading");
+      }, isEmbeddedPreview ? 0 : 900);
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+
+      document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".accordion-item");
+          const shouldOpen = !item.classList.contains("is-open");
+          item.classList.toggle("is-open", shouldOpen);
+          trigger.setAttribute("aria-expanded", String(shouldOpen));
+        });
+      });
+
+      const challenges = [
+        "Matikan lampu ketika tidak digunakan.",
+        "Gunakan air secukupnya.",
+        "Buang sampah sesuai jenisnya.",
+        "Rawat tanaman di sekitar sekolah.",
+        "Jaga kebersihan kelas."
+      ];
+      const challengeText = document.getElementById("challengeText");
+      const challengeResponse = document.getElementById("challengeResponse");
+      const readyButton = document.getElementById("readyButton");
+      const newChallengeButton = document.getElementById("newChallengeButton");
+      let challengeIndex = 0;
+
+      const showChallenge = () => {
+        challengeText.textContent = challenges[challengeIndex];
+        challengeResponse.textContent = "";
+        readyButton.disabled = false;
+        readyButton.textContent = "Saya siap";
+      };
+
+      newChallengeButton.addEventListener("click", () => {
+        challengeIndex = (challengeIndex + 1) % challenges.length;
+        showChallenge();
+      });
+
+      const createConfetti = () => {
+        const card = document.getElementById("challengeCard");
+        const colors = ["#e4b84f", "#b9d8bd", "#fffdf8", "#78b995"];
+        for (let index = 0; index < 18; index += 1) {
+          const piece = document.createElement("span");
+          piece.className = "confetti";
+          piece.style.left = (40 + Math.random() * 20) + "%";
+          piece.style.top = "47%";
+          piece.style.background = colors[index % colors.length];
+          piece.style.setProperty("--x", ((Math.random() - .5) * 260) + "px");
+          piece.style.setProperty("--y", (-40 - Math.random() * 180) + "px");
+          piece.style.animationDelay = (Math.random() * 120) + "ms";
+          card.appendChild(piece);
+          window.setTimeout(() => piece.remove(), 1100);
+        }
+      };
+
+      readyButton.addEventListener("click", () => {
+        readyButton.disabled = true;
+        readyButton.textContent = "Tantangan diterima";
+        challengeResponse.textContent = "Hebat! Satu kebiasaan kecil bisa menjadi langkah besar.";
+        createConfetti();
+      });
+
+      showChallenge();
+      currentYear.textContent = new Date().getFullYear();
+
+      const finePointer = window.matchMedia("(pointer: fine) and (min-width: 800px)");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const cursorDot = document.getElementById("cursorDot");
+      const cursorRing = document.getElementById("cursorRing");
+      const cursorGlow = document.getElementById("cursorGlow");
+
+      if (finePointer.matches && !reducedMotion.matches) {
+        body.classList.add("has-custom-cursor");
+        let ringX = -100;
+        let ringY = -100;
+        let dotX = -100;
+        let dotY = -100;
+        let glowX = -100;
+        let glowY = -100;
+
+        window.addEventListener("mousemove", (event) => {
+          dotX = event.clientX;
+          dotY = event.clientY;
+          glowX = event.clientX;
+          glowY = event.clientY;
+        });
+
+        const animateCursor = () => {
+          ringX += (dotX - ringX) * .15;
+          ringY += (dotY - ringY) * .15;
+          glowX += (dotX - glowX) * .07;
+          glowY += (dotY - glowY) * .07;
+          cursorDot.style.transform = `translate(${dotX}px, ${dotY}px)`;
+          cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+          cursorGlow.style.transform = `translate(${glowX}px, ${glowY}px)`;
+          window.requestAnimationFrame(animateCursor);
+        };
+        animateCursor();
+
+        document.querySelectorAll("a, button, .intro-card, .action-card, .target-card").forEach((element) => {
+          element.addEventListener("mouseenter", () => cursorRing.classList.add("is-hover"));
+          element.addEventListener("mouseleave", () => cursorRing.classList.remove("is-hover"));
+        });
+
+        window.addEventListener("click", (event) => {
+          const ripple = document.createElement("span");
+          ripple.style.position = "fixed";
+          ripple.style.left = event.clientX + "px";
+          ripple.style.top = event.clientY + "px";
+          ripple.style.width = "12px";
+          ripple.style.height = "12px";
+          ripple.style.border = "1px solid var(--sun)";
+          ripple.style.borderRadius = "50%";
+          ripple.style.pointerEvents = "none";
+          ripple.style.zIndex = "260";
+          ripple.style.transform = "translate(-50%, -50%)";
+          ripple.style.transition = "transform .5s ease, opacity .5s ease";
+          document.body.appendChild(ripple);
+          window.requestAnimationFrame(() => {
+            ripple.style.transform = "translate(-50%, -50%) scale(4)";
+            ripple.style.opacity = "0";
+          });
+          window.setTimeout(() => ripple.remove(), 550);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
